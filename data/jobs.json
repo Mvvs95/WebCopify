@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "e758992812",
+    "filename": "Phishing.html",
+    "title": "Phishing",
+    "target_url": "https://opex-fbfa.fr/",
+    "final_url": "https://opex-fbfa.fr/",
+    "redirect_url": "https://opex-fbfa.fr/",
+    "capture_enabled": true,
+    "capture_endpoint": "http://127.0.0.1:5000/capture/e758992812",
+    "engine": "redtiger",
+    "stats": {
+      "urls_rewritten": 2,
+      "css_inlined": 0,
+      "js_inlined": 0,
+      "assets_failed": 0
+    },
+    "size": 484649,
+    "created_at": "2026-12-31T04:18:00+00:00"
+  }
+]

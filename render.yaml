@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: clone-studio
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PHISH_HOST
+        value: 0.0.0.0
+      - key: PHISH_PORT
+        value: 5000
+      - key: PHISH_BEHIND_PROXY
+        value: "1"
+      - key: PHISH_PUBLIC_BASE
+        sync: false
+    disk:
+      name: clone-data
+      mountPath: /app/data
+      sizeGB: 1

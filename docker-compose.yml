@@ -1,0 +1,14 @@
+services:
+  clone-studio:
+    build: .
+    container_name: clone-studio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      PHISH_HOST: "0.0.0.0"
+      PHISH_PORT: "5000"
+      PHISH_BEHIND_PROXY: "1"
+      PHISH_PUBLIC_BASE: "https://ton-domaine.tld"
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clone Studio — Website Cloner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-capture-base="{{ capture_base }}" data-redtiger="{{ '1' if redtiger_available else '0' }}">
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="stamp">ofx</span>
+        <div>
+          <h1>Clone Studio</h1>
+          <p class="sub">URL in, standalone HTML copy out — pick where to save it</p>
+        </div>
+      </div>
+      <div class="statusline" id="engine-status">engines: loading…</div>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">New clone</h2>
+      <form id="clone-form" autocomplete="off">
+        <div class="field">
+          <label for="url">Target website URL</label>
+          <input id="url" name="url" type="text" required placeholder="https://example.com" spellcheck="false">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="engine">Engine</label>
+            <select id="engine" name="engine">
+              <option value="native">Built-in — inline CSS/JS (fast)</option>
+              <option value="redtiger" {% if not redtiger_available %}disabled{% endif %}>RedTiger Phishing-Attack.py (original script)</option>
+            </select>
+          </div>
+          <div class="field check">
+            <label class="checkbox">
+              <input id="capture" name="capture" type="checkbox" checked>
+              <span>Capture form submissions / requests</span>
+            </label>
+          </div>
+        </div>
+
+        <details class="advanced">
+          <summary>Advanced options</summary>
+          <div class="field">
+            <label for="redirect_url">Redirect after submission</label>
+            <input id="redirect_url" name="redirect_url" type="text" placeholder="Default: final URL of the cloned site" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="capture_base">Capture server base URL</label>
+            <input id="capture_base" name="capture_base" type="text" placeholder="{{ capture_base }}" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="user_agent">User-Agent</label>
+            <input id="user_agent" name="user_agent" type="text" placeholder="{{ default_ua }}" spellcheck="false">
+          </div>
+        </details>
+
+        <div class="actions">
+          <button id="submit-btn" type="submit">Generate clone</button>
+          <span id="form-msg" class="msg" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card hidden" id="result-card" aria-labelledby="result-title">
+      <div class="card-head">
+        <h2 id="result-title">Clone ready</h2>
+        <span class="pill" id="result-engine"></span>
+      </div>
+      <div class="result-grid">
+        <div><span class="k">Title</span><span class="v" id="result-name"></span></div>
+        <div><span class="k">Target</span><span class="v" id="result-target"></span></div>
+        <div><span class="k">Size</span><span class="v" id="result-size"></span></div>
+        <div><span class="k">Assets</span><span class="v" id="result-stats"></span></div>
+        <div class="span2"><span class="k">Capture</span><span class="v mono" id="result-endpoint"></span></div>
+      </div>
+      <div class="actions">
+        <button id="choose-save" class="btn primary" type="button">Choose save location…</button>
+        <a id="download-link" class="btn" href="#" download>Download HTML</a>
+        <a id="preview-link" class="btn" href="#" target="_blank" rel="noopener">Preview</a>
+        <button id="copy-endpoint" class="btn" type="button">Copy capture URL</button>
+        <button id="filter-captures" class="btn" type="button">Captures for this clone</button>
+      </div>
+      <p class="hint" id="save-hint">Save dialog works in Chrome/Edge. Other browsers use the regular download.</p>
+    </section>
+
+    <section class="card" aria-labelledby="captures-title">
+      <div class="card-head">
+        <h2 id="captures-title">Captures</h2>
+        <div class="actions small">
+          <button id="refresh-captures" class="btn" type="button">Refresh</button>
+          <a class="btn" href="/api/captures/export?format=json">Export JSON</a>
+          <a class="btn" href="/api/captures/export?format=csv">Export CSV</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Slug</th><th>Target</th><th>IP</th><th>Data</th></tr></thead>
+          <tbody id="captures-body"><tr><td colspan="5" class="empty">No captures yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="history-title">
+      <div class="card-head">
+        <h2 id="history-title">Clone history</h2>
+        <button id="refresh-jobs" class="btn small" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Title</th><th>Target</th><th>Engine</th><th>File</th></tr></thead>
+          <tbody id="jobs-body"><tr><td colspan="5" class="empty">No clones generated yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

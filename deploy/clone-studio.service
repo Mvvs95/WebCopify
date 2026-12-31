@@ -1,0 +1,19 @@
+[Unit]
+Description=Clone Studio web service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/clone-studio
+Environment=PHISH_HOST=0.0.0.0
+Environment=PHISH_PORT=5000
+Environment=PHISH_BEHIND_PROXY=1
+Environment=PHISH_PUBLIC_BASE=http://YOUR_VPS_IP:5000
+ExecStart=/opt/clone-studio/.venv/bin/gunicorn --bind 0.0.0.0:5000 --workers 2 --threads 8 --timeout 90 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
